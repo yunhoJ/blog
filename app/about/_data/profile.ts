@@ -76,15 +76,18 @@ export const aboutProfile: AboutProfile = {
 	],
 	highlights: [
 		{
+			title: '아키텍처를 k3s Job으로 전환',
+			metric: '호스트 Docker → k3s Job',
+			detail:
+				'호스트에 설치된 백엔드가 Docker 컨테이너로 패키지를 받아 빌드하던 아키텍처를 k3s Job으로 전환후 Helm 배포로 유지보수를 개선',
+		},
+
+		{
 			title: '조회 API 성능 개선',
 			metric: '2분 → 1초로 단축',
 			detail: '현황 조회 API 최적화로 응답 시간을 대폭 단축',
 		},
-		{
-			title: 'SBOM 처리 최적화',
-			metric: '병렬 처리로 성능 최적화',
-			detail: '멀티스레딩 기반 SBOM 파일 분석 최적화',
-		},
+
 		{
 			title: '사내 DevOps 아키텍처 구성',
 			detail:
@@ -110,6 +113,7 @@ export const aboutProfile: AboutProfile = {
 			title: '백엔드 개발자 (선임연구원)',
 			period: '2021.12 ~ 재직중',
 			career_summary: [
+				'AEZIZ-RMS 3.0 RepoBridge를 Kafka·k3s 기반 폐쇄망 반입·빌드·점검 파이프라인으로 재설계',
 				'공급망 보안 솔루션(AEZIZ) 백엔드 개발, DevOps 리드 및 인프라 관리',
 				'AEZIZ-SCM 기술분석 및 점검 확장 개발을 주도',
 				'AEZIZ 2.0 고도화 프로젝트 백엔드 개발 및 핵심 구조 개선',
@@ -120,6 +124,38 @@ export const aboutProfile: AboutProfile = {
 		},
 	],
 	projects: [
+		{
+			id: 'aeziz-rms',
+			name: 'AEZIZ-RMS',
+			period: '2026.03 ~ 진행중',
+			role: '백엔드 리드',
+			subtitle: 'Repository Management System',
+			highlights: [
+				'호스트에 설치된 백엔드가 Docker 컨테이너로 패키지를 받아 빌드하던 아키텍처를 k3s Job으로 전환해 배포·유지보수를 용이하게 개선',
+				'실행 환경·큐·저장소 교체에도 업무 절차를 유지하도록 헥사고날 아키텍처를 도입',
+				'2.0의 패키지 단위 반입·관리를 하위 의존성 파일 단위로 전환해 반입 대상의 추적 단위를 세분화',
+				'폐쇄망에서 Git·차트 저장소 없이 배포 이력과 롤백이 되도록 Helm 파일 배포로 RepoBridge를 k3s에 설치·운영',
+				'지원 패키지 매니저를 13종으로 확장해 반입 가능 유형을 언어·OS·컨테이너·소스·AI 모델로 넓히고, 전이 의존성에 대한 정확성을 고도화함',
+				'빌드 전처리(preinstall) 계층을 도입해, 공식 이미지를 커스터마이징하지 않고도 이미지마다 다른 도구 구성 때문에 생기던 빌드 실패를 줄임',
+			],
+			metrics: ['호스트 Docker → k3s Job', 'Redis 슬롯으로 Job 동시 실행 제한'],
+		},
+		{
+			id: 'aeziz-scm',
+			name: 'AEZIZ-SCM',
+			period: '2024.04 ~ 확장 개발중',
+			role: '백엔드 리드',
+			subtitle: 'Supply Chain Management',
+			highlights: [
+				'ELF, PE, RPM등 공급망관리 점검 확장을 위해 바이너리 분석 및 메타데이터 추출, 위험식별 로직 구현',
+				'분석 데이터의 구조와 핵심 지표를 정의하고 사용자에게 보여줄 결과 기준을 수립',
+				'GPG 키 스토어 연동 및 DB 기반 키 관리, GPG 서명 검증 기능 구현',
+				'바이너리 분석 데이터 확장에 따른 DB 스키마 확장 설계',
+				'멀티스레딩 기반 SBOM 변환과 비교 처리 성능을 최적화',
+				'Celery 기반 비동기 점검 파이프라인 구축으로 대용량 분석 안정성 확보',
+			],
+			metrics: ['SBOM 분석 병렬처리 성능 최적화', 'Celery 기반 점검 안정성 확보'],
+		},
 		{
 			id: 'aeziz-sca',
 			name: 'AEZIZ-SCA',
@@ -139,45 +175,10 @@ export const aboutProfile: AboutProfile = {
 			metrics: ['현황조회 API 응답 2분 → 1초로 단축'],
 		},
 		{
-			id: 'aeziz-scm',
-			name: 'AEZIZ-SCM',
-			period: '2024.04 ~ 확장 개발중',
-			role: '백엔드 리드 개발',
-			subtitle: 'Supply Chain Management',
-			highlights: [
-				'ELF, PE, RPM등 공급망관리 점검 확장을 위해 바이너리 분석 및 메타데이터 추출, 위험식별 로직 구현',
-				'분석 데이터의 구조와 핵심 지표를 정의하고 사용자에게 보여줄 결과 기준을 수립',
-				'GPG 키 스토어 연동 및 DB 기반 키 관리, GPG 서명 검증 기능 구현',
-				'바이너리 분석 데이터 확장에 따른 DB 스키마 확장 설계',
-				'멀티스레딩 기반 SBOM 변환과 비교 처리 성능을 최적화',
-				'Celery 기반 비동기 점검 파이프라인 구축으로 대용량 분석 안정성 확보',
-			],
-			metrics: [
-				'SBOM 분석 병렬처리 성능 최적화',
-				'Celery 기반 점검 안정성 확보',
-				'Supply Chain 리드 개발',
-			],
-		},
-
-		{
-			id: 'aeziz-rms',
-			name: 'AEZIZ-RMS',
-			period: '2024.08 ~ 2025.02 (약 6개월)',
-			role: '백엔드/DevOps',
-			subtitle: 'Repository Management System',
-			highlights: [
-				'망연계 환경 대응 AEZIZ-RMS 아키텍처 설계',
-				'오픈소스 패키지 반입 결재 및 반입 로직 개발',
-				'Nexus 웹훅 처리를 Kafka 기반 큐로 전환해 누락 트래픽을 방지',
-				'Watchdog/APScheduler 기반 스케줄링 구현으로 반입 패키지 사용자 추적',
-				'Skopeo를 활용해 컨테이너 내에서 Nexus 저장소로 이미지 푸시',
-			],
-		},
-		{
 			id: 'aeziz-platform',
 			name: 'AEZIZ-DevOps',
 			period: '2023.02 ~ 유지보수중',
-			role: 'DevOps (리드)',
+			role: 'DevOps 리드',
 			subtitle: '오픈소스 보안 점검 솔루션 DevOps',
 			highlights: [
 				'개발, QA, 운영 서버 GitOps 설계 및 Jenkins 기반 CI/CD 파이프라인 구축',
@@ -250,7 +251,18 @@ export const aboutProfile: AboutProfile = {
 		},
 		{
 			group: 'DevOps & Infra',
-			items: ['Docker', 'Podman', 'k3s', 'Helm', 'Jenkins', 'github actions', 'Nginx', 'Harbor', 'AWS', 'Vercel'],
+			items: [
+				'Docker',
+				'Podman',
+				'k3s',
+				'Helm',
+				'Jenkins',
+				'github actions',
+				'Nginx',
+				'Harbor',
+				'AWS',
+				'Vercel',
+			],
 		},
 	],
 	links: [
