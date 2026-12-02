@@ -4,8 +4,7 @@ import { Separator } from '@/components/ui/separator';
 export default function Loading() {
 	return (
 		<div className="container py-8">
-			<div className="grid grid-cols-[200px_1fr_220px] gap-6">
-				<aside></aside>
+			<div className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_220px] md:gap-8 lg:grid-cols-[1fr_220px]">
 				<div className="flex h-full flex-col gap-2 space-y-4 px-4">
 					{/* 헤더 */}
 					<div className="flex flex-col gap-2">
@@ -51,7 +50,7 @@ export default function Loading() {
 				</div>
 
 				{/* 목차 */}
-				<aside className="relative">
+				<aside className="relative hidden md:block">
 					<div className="bg-muted/20 sticky top-[var(--sticky-top)] space-y-4 p-6 backdrop-blur-sm">
 						<Skeleton className="h-6 w-16" />
 						<nav className="space-y-2 text-sm">
