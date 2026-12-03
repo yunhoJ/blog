@@ -57,7 +57,8 @@ function toMetaDescription(markdown: string): string {
 		.replace(/<!--[\s\S]*?-->|<\/?[A-Za-z][^>]*>/g, ' ')
 		.replace(/\|/g, ' ')
 		.replace(/`/g, '')
-		.replace(/\*|_|~~/g, '')
+		.replace(/(\*\*|~~|\*)(.+?)\1/g, '$2')
+		.replace(/(^|[^\p{L}\p{N}])(__|_)(.+?)\2(?![\p{L}\p{N}])/gu, '$1$3')
 		.replace(/\s+/g, ' ')
 		.trim();
 
