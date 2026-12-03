@@ -30,6 +30,7 @@ export async function getPost(postHash: string) {
 				select: {
 					firstPostPublishAt: true,
 					postLikeCount: true,
+					postMainImageUrl: true,
 				},
 			},
 			user: {

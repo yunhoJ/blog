@@ -104,6 +104,9 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
 			modifiedTime: post.postUpdatedAt.toISOString() || '',
 			authors: post.user.userName || 'yunho',
 			// tags: post.tags,
+			...(post.blogPostMeta.postMainImageUrl
+				? { images: [post.blogPostMeta.postMainImageUrl] }
+				: {}),
 		},
 	};
 }
