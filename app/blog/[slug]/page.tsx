@@ -26,6 +26,7 @@ import withTocExport from '@stefanprobst/rehype-extract-toc/mdx';
 import GiscusComments from '@/components/GiscusComments';
 import { Metadata } from 'next';
 import { getPost } from '@/app/api/services/getPost';
+import { DEFAULT_OG_IMAGE } from '@/app/api/constant/const';
 import ViewCountIncrementer from '@/components/features/blog/ViewCountIncrementer';
 import type { Root } from 'hast';
 import { extractMdxJsxFromP } from '@/lib/replaceContent';
@@ -104,9 +105,7 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
 			modifiedTime: post.postUpdatedAt.toISOString() || '',
 			authors: post.user.userName || 'yunho',
 			// tags: post.tags,
-			...(post.blogPostMeta.postMainImageUrl
-				? { images: [post.blogPostMeta.postMainImageUrl] }
-				: {}),
+			images: [post.blogPostMeta.postMainImageUrl || DEFAULT_OG_IMAGE],
 		},
 	};
 }
