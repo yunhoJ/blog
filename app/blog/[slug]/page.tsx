@@ -37,6 +37,7 @@ import CodeBlockCopyButton from '@/components/features/blog/CodeBlockCopyButton'
 import PostDate from '@/components/common/PostDate';
 import rehypeBrGap from '@/lib/rehype-br-gap';
 import MdxTable from '@/components/features/blog/MdxTable';
+import { BLOG_BASE_URL } from '@/app/api/constant/const';
 
 interface BlogPostProps {
 	params: Promise<{ slug: string }>;
@@ -72,6 +73,10 @@ function toMetaDescription(markdown: string): string {
 	return `${(wordEnd > 0 ? head.slice(0, wordEnd) : head).join('')}…`;
 }
 
+function toPostDescription(post: { postTitle: string; postContent: string }): string {
+	return toMetaDescription(post.postContent) || `${post.postTitle} - yunho blog`;
+}
+
 // 동적 메타데이터 생성
 export async function generateMetadata({ params }: BlogPostProps): Promise<Metadata> {
 	const slug = (await params).slug;
@@ -84,10 +89,10 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
 		};
 	}
 
-	const description = toMetaDescription(post.postContent) || `${post.postTitle} - yunho blog`;
+	const description = toPostDescription(post);
 
 	return {
-		title: post.postTitle,
+		title: `${post.postTitle} | yunhoj`,
 		description,
 		// keywords: post.postTags,
 		authors: [{ name: post.user.userName || 'yunho' }],
@@ -166,6 +171,22 @@ export default async function BlogPost({ params }: BlogPostProps) {
 	if (!post) {
 		notFound();
 	}
+	const publishedAt = post.blogPostMeta.firstPostPublishAt;
+	const postUrl = `${BLOG_BASE_URL}/blog/${post.postHash}`;
+	const jsonLd = {
+		'@context': 'https://schema.org',
+		'@type': 'BlogPosting',
+		headline: post.postTitle,
+		description: toPostDescription(post),
+		...(publishedAt ? { datePublished: publishedAt.toISOString() } : {}),
+		...(!publishedAt || post.postUpdatedAt >= publishedAt
+			? { dateModified: post.postUpdatedAt.toISOString() }
+			: {}),
+		author: { '@type': 'Person', name: post.user.userName || 'yunho' },
+		...(post.blogPostMeta.postMainImageUrl ? { image: post.blogPostMeta.postMainImageUrl } : {}),
+		url: postUrl,
+		mainEntityOfPage: postUrl,
+	};
 	const rehypeAllowBrJsx = () => {
 		return (tree: Root) => {
 			extractMdxJsxFromP(tree);
@@ -193,6 +214,10 @@ export default async function BlogPost({ params }: BlogPostProps) {
 
 	return (
 		<div className="container py-8">
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+			/>
 			{/* 조회수 증가 컴포넌트 - 한 번만 호출 */}
 			<ViewCountIncrementer
 				postHash={post.postHash}
