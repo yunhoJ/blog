@@ -10,7 +10,7 @@ import { Suspense } from 'react';
 import TagSectionSkeleton from './_components/TagSectionSkeleton';
 import PostListSkeletion from '@/components/features/blog/PostListSkeletion';
 // import { getPublishedPosts } from '@/lib/notion';
-import { defaultPageSize, userId } from './api/constant/const';
+import { DEFAULT_OG_IMAGE, defaultPageSize, userId } from './api/constant/const';
 import { getCategories, getTags } from './api/services/getCategory';
 
 import CategorySection from './_components/TagSection.client';
@@ -41,6 +41,7 @@ export async function generateMetadata({ searchParams }: HomeProps): Promise<Met
 			description:
 				'백엔드 개발자 전윤호의 기술 블로그입니다. Python 패키징, MariaDB와 InnoDB 설계, 네트워크 기초를 직접 테스트한 결과와 함께 정리합니다.',
 			url: canonicalUrl,
+			images: [DEFAULT_OG_IMAGE],
 		},
 	};
 }
