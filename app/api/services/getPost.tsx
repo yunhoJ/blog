@@ -184,3 +184,27 @@ export const getPostPublishData = async (
 
 	return { posts, paginationData };
 };
+
+export async function getRssPostList(userId: string, limit: number) {
+	return prisma.blogPostPublish.findMany({
+		where: {
+			userId,
+			postVisibility: true,
+		},
+		include: {
+			blogPost: {
+				select: {
+					postTitle: true,
+					postContent: true,
+					blogPostMeta: {
+						select: {
+							firstPostPublishAt: true,
+						},
+					},
+				},
+			},
+		},
+		orderBy: { blogPost: { blogPostMeta: { firstPostPublishAt: 'desc' } } },
+		take: limit,
+	});
+}
