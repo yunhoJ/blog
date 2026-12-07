@@ -10,7 +10,6 @@
 
 // 	useEffect(() => {
 // 		const fetchPosts = async () => {
-// 			const response = await fetch('/api/posts');
 // 			const data = await response.json();
 // 			setPosts(data.posts);
 // 		};
