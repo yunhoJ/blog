@@ -30,11 +30,19 @@ const nextConfig: NextConfig = {
 		],
 	},
 	pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'mdx', 'md'],
+	poweredByHeader: false,
 	async headers() {
 		return [
 			{
 				source: '/about/:path*',
 				headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+			},
+			{
+				source: '/:path*',
+				headers: [
+					{ key: 'X-Content-Type-Options', value: 'nosniff' },
+					{ key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+				],
 			},
 		];
 	},
