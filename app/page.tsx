@@ -3,13 +3,11 @@ import { Github, Mail } from 'lucide-react';
 // import TagSection from './_components/TagSection';
 import ProfileSection from './_components/ProfileSection';
 // import ContactSection from './_components/ContactSection';
-// import { getTags } from '@/lib/notion';
 // import HeaderSection from './_components/HeaderSection';
 import PostListSuspense from '@/components/features/blog/PoasListSuspense';
 import { Suspense } from 'react';
 import TagSectionSkeleton from './_components/TagSectionSkeleton';
 import PostListSkeletion from '@/components/features/blog/PostListSkeletion';
-// import { getPublishedPosts } from '@/lib/notion';
 import { defaultPageSize, userId } from './api/constant/const';
 import { getCategories, getTags } from './api/services/getCategory';
 
@@ -45,7 +43,6 @@ export async function generateMetadata({ searchParams }: HomeProps): Promise<Met
 		},
 	};
 }
-// import PostListClient from '@/components/features/blog/PoasList.client';
 const socialLinks = [
 	{ icon: Github, url: 'https://github.com/yunhoJ', title: 'GitHub' },
 	// { icon: Linkedin, url: 'https://www.linkedin.com/in/seungmin-dev' },
