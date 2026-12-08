@@ -1,5 +1,4 @@
 // import PoasList from '@/components/features/blog/PoasList';
-// import { getPublishedPosts, getTags } from '@/lib/notion';
 // import ContactSection from '../_components/ContactSection';
 // import HeaderSection from '../_components/HeaderSection';
 // import ProfileSection from '../_components/ProfileSection';
