@@ -42,7 +42,6 @@ export async function generateMetadata({ searchParams }: HomeProps): Promise<Met
 		},
 	};
 }
-// import PostListClient from '@/components/features/blog/PoasList.client';
 const socialLinks = [
 	{ icon: Github, url: 'https://github.com/yunhoJ', title: 'GitHub' },
 	// { icon: Linkedin, url: 'https://www.linkedin.com/in/seungmin-dev' },
