@@ -1,5 +1,3 @@
-// import PoasList from '@/components/features/blog/PoasList';
-// import { getPublishedPosts, getTags } from '@/lib/notion';
 // import ContactSection from '../_components/ContactSection';
 // import HeaderSection from '../_components/HeaderSection';
 // import ProfileSection from '../_components/ProfileSection';
@@ -72,8 +70,6 @@ import { redirect } from 'next/navigation';
 // 				</aside>
 // 				<div className="space-y-8">
 // 					<HeaderSection selectedTag={selectedTag} />
-// 					<PoasList posts={posts} />
-// 					{/* <PostListClient /> */}
 // 				</div>
 // 				{/* 오른쪽 사이드바  */}
 // 				<aside className="flex flex-col gap-4">

@@ -3,14 +3,15 @@ import { Github, Mail } from 'lucide-react';
 // import TagSection from './_components/TagSection';
 import ProfileSection from './_components/ProfileSection';
 // import ContactSection from './_components/ContactSection';
-// import { getTags } from '@/lib/notion';
 // import HeaderSection from './_components/HeaderSection';
 import PostListSuspense from '@/components/features/blog/PoasListSuspense';
 import { Suspense } from 'react';
 import TagSectionSkeleton from './_components/TagSectionSkeleton';
 import PostListSkeletion from '@/components/features/blog/PostListSkeletion';
+
 // import { getPublishedPosts } from '@/lib/notion';
 import { DEFAULT_OG_IMAGE, defaultPageSize, userId } from './api/constant/const';
+
 import { getCategories, getTags } from './api/services/getCategory';
 
 import CategorySection from './_components/TagSection.client';
@@ -25,11 +26,13 @@ export async function generateMetadata({ searchParams }: HomeProps): Promise<Met
 	const { category } = await searchParams;
 	const selectedCategory = category || '전체';
 	const canonicalUrl = selectedCategory === '전체' ? '/' : `/?category=${encodeURIComponent(selectedCategory)}`;
+	const title = '전윤호 개발 블로그 | 백엔드와 인프라를 기초부터 깊게';
+	const description =
+		'트랜잭션, 네트워크, 컨테이너 같은 개발 기초를 내부 동작까지 파고들고, 최신 기술도 함께 정리하는 백엔드 개발자의 블로그입니다.';
 
 	return {
-		title: '전윤호 백엔드 개발 블로그 | Python, MariaDB, 네트워크',
-		description:
-			'백엔드 개발자 전윤호의 기술 블로그입니다. Python 패키징, MariaDB와 InnoDB 설계, 네트워크 기초를 직접 테스트한 결과와 함께 정리합니다.',
+		title,
+		description,
 		verification: {
 			google: 'cvAjl-tYQTijFZyAnUYEWjgGYwFDRsAkmd0cpct_T80',
 		},
@@ -37,15 +40,13 @@ export async function generateMetadata({ searchParams }: HomeProps): Promise<Met
 			canonical: canonicalUrl,
 		},
 		openGraph: {
-			title: '전윤호 백엔드 개발 블로그 | Python, MariaDB, 네트워크',
-			description:
-				'백엔드 개발자 전윤호의 기술 블로그입니다. Python 패키징, MariaDB와 InnoDB 설계, 네트워크 기초를 직접 테스트한 결과와 함께 정리합니다.',
+			title,
+			description,
 			url: canonicalUrl,
 			images: [DEFAULT_OG_IMAGE],
 		},
 	};
 }
-// import PostListClient from '@/components/features/blog/PoasList.client';
 const socialLinks = [
 	{ icon: Github, url: 'https://github.com/yunhoJ', title: 'GitHub' },
 	// { icon: Linkedin, url: 'https://www.linkedin.com/in/seungmin-dev' },
