@@ -8,7 +8,10 @@ import PostListSuspense from '@/components/features/blog/PoasListSuspense';
 import { Suspense } from 'react';
 import TagSectionSkeleton from './_components/TagSectionSkeleton';
 import PostListSkeletion from '@/components/features/blog/PostListSkeletion';
-import { defaultPageSize, userId } from './api/constant/const';
+
+// import { getPublishedPosts } from '@/lib/notion';
+import { DEFAULT_OG_IMAGE, defaultPageSize, userId } from './api/constant/const';
+
 import { getCategories, getTags } from './api/services/getCategory';
 
 import CategorySection from './_components/TagSection.client';
@@ -40,6 +43,7 @@ export async function generateMetadata({ searchParams }: HomeProps): Promise<Met
 			title,
 			description,
 			url: canonicalUrl,
+			images: [DEFAULT_OG_IMAGE],
 		},
 	};
 }
