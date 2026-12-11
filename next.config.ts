@@ -13,24 +13,15 @@ const nextConfig: NextConfig = {
 	images: {
 		remotePatterns: [
 			{
-				hostname: 'picsum.photos',
-			},
-			{
-				hostname: 'images.unsplash.com',
-			},
-			{
-				hostname: 'prod-files-secure.s3.us-west-2.amazonaws.com',
-			},
-			{
-				hostname: 'www.notion.so',
-			},
-			{
 				hostname: 'tbhqyppnxelyeasodmxq.supabase.co',
 			},
 		],
 	},
 	pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'mdx', 'md'],
 	poweredByHeader: false,
+	compiler: {
+		removeConsole: process.env.NODE_ENV === 'production' ? { exclude: ['error', 'warn'] } : false,
+	},
 	async headers() {
 		return [
 			{
