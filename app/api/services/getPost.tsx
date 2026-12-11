@@ -11,7 +11,7 @@ export async function getPublishPost(revisionHash: string) {
 	});
 	return post;
 }
-
+// 같은 요청 안에서 같은 postHash 조회는 캐시하며, 요청 간 캐시나 만료(TTL)는 없다.
 export const getPost = cache(async (postHash: string) => {
 	const post = await prisma.blogPost.findFirst({
 		where: {
