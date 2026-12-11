@@ -1,4 +1,4 @@
-import { BlogPost } from '@/lib/generated/prisma';
+import { BlogPost } from '@/lib/generated/prisma/client';
 
 export interface PostVersionData {
 	revisionHash: string;
