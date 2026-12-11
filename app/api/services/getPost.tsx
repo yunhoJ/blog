@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { prisma } from '@/lib/prismaSession';
 import { PaginationType } from '@/types/blog';
 import { getAuthTokens } from './loginService';
@@ -11,7 +12,7 @@ export async function getPublishPost(revisionHash: string) {
 	return post;
 }
 
-export async function getPost(postHash: string) {
+export const getPost = cache(async (postHash: string) => {
 	const post = await prisma.blogPost.findFirst({
 		where: {
 			postHash,
@@ -41,7 +42,7 @@ export async function getPost(postHash: string) {
 		},
 	});
 	return post;
-}
+});
 
 export async function existVersionHistory(postHash: string) {
 	try {
