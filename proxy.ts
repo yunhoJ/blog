@@ -17,10 +17,6 @@ export async function proxy(req: NextRequest) {
 
 	// 인증이 필요한 api 경로
 	if (protectedPaths.some((path) => pathname.startsWith(path))) {
-		if (pathname === '/api/createPostDraft' && req.method === 'POST') {
-			// 임시저장판 pass
-			return NextResponse.next();
-		}
 		if (pathname === '/api/createPostPublish' && req.method === 'GET') {
 			// 포스트 발행 리스트 pass
 			return NextResponse.next();

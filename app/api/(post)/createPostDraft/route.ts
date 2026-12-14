@@ -4,13 +4,27 @@ import { createPostDraft } from '@/app/api/services/createPost';
 import { checkLogin } from '../../services/loginService';
 
 export async function POST(request: NextRequest) {
-	const { postHash, title, content, userId } = await request.json();
+	const result = await checkLogin();
+	if (!result.success) {
+		return NextResponse.json(
+			{ success: false, message: result.message },
+			{ status: result.status }
+		);
+	}
+	const userId = result.user?.userId as string;
+	const { postHash, title, content } = await request.json();
 	await createPostDraft(postHash, title, content, userId);
 	return NextResponse.json({ message: 'Post created successfully' });
 }
-export async function GET(request: NextRequest) {
-	const { searchParams } = new URL(request.url);
-	const userId = searchParams.get('userId') as string;
+export async function GET() {
+	const result = await checkLogin();
+	if (!result.success) {
+		return NextResponse.json(
+			{ success: false, message: result.message },
+			{ status: result.status }
+		);
+	}
+	const userId = result.user?.userId as string;
 	const drafts = await getDrafts(userId);
 	return NextResponse.json({ data: drafts });
 }

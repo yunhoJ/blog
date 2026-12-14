@@ -1,9 +1,16 @@
 import { prisma } from '@/lib/prismaSession';
 import { NextResponse } from 'next/server';
+import { checkLogin } from '@/app/api/services/loginService';
 
 export async function POST(req: Request) {
+	const result = await checkLogin();
+	if (!result.success) {
+		return NextResponse.json(
+			{ success: false, message: result.message },
+			{ status: result.status }
+		);
+	}
 	const { userId, tagList, postHash } = await req.json();
-	console.log('test22', userId, tagList, postHash);
 	await createBlogTag(userId, tagList, postHash);
 	return NextResponse.json({ message: 'Tag created successfully' });
 }
@@ -19,12 +26,10 @@ export async function GET(req: Request) {
 		},
 		where: { postHash },
 	});
-	console.log('test33', tags);
 	return NextResponse.json({ tags: tags.map((tag) => tag.tagName) });
 }
 
 const createBlogTag = async (userId: string, tagList: string[], postHash: string) => {
-	console.log(userId, tagList, postHash);
 	await prisma.blogPostTag.deleteMany({
 		where: {
 			postHash,
@@ -37,6 +42,5 @@ const createBlogTag = async (userId: string, tagList: string[], postHash: string
 			postHash,
 		})),
 	});
-	console.log(tags);
 	return tags;
 };
