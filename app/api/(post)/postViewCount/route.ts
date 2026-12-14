@@ -9,6 +9,18 @@ export async function POST(request: NextRequest) {
 			return NextResponse.json({ error: 'postHash and userId are required' }, { status: 400 });
 		}
 
+		const publishedPost = await prisma.blogPostPublish.findFirst({
+			where: {
+				postHash: postHash,
+				postVisibility: true,
+			},
+			select: { postHash: true },
+		});
+
+		if (!publishedPost) {
+			return NextResponse.json({ error: 'Post not found' }, { status: 404 });
+		}
+
 		// 조회수 증가
 		await prisma.blogPostMeta.update({
 			where: {
