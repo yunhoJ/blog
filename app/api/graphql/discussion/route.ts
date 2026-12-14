@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { executeGitHubGraphQL } from '@/lib/graphql/client';
 import { DELETE_DISCUSSION_MUTATION, UPDATE_DISCUSSION_TITLE_MUTATION } from '@/lib/graphql/schema';
 import { prisma } from '@/lib/prismaSession';
+import { checkLogin } from '@/app/api/services/loginService';
 import { BLOG_BASE_URL, BLOG_PATH_PREFIX } from '../../constant/const';
 
 // 상수 정의
@@ -23,6 +24,13 @@ function formatDiscussionContent(postHash: string, postContent: string): string 
 }
 
 export async function DELETE(request: NextRequest) {
+	const result = await checkLogin();
+	if (!result.success) {
+		return NextResponse.json(
+			{ success: false, message: result.message },
+			{ status: result.status }
+		);
+	}
 	try {
 		const { id } = await request.json();
 
@@ -49,6 +57,13 @@ export async function DELETE(request: NextRequest) {
 }
 
 export async function PATCH(request: NextRequest) {
+	const result = await checkLogin();
+	if (!result.success) {
+		return NextResponse.json(
+			{ success: false, message: result.message },
+			{ status: result.status }
+		);
+	}
 	try {
 		const { id, postHash, revisionHash } = await request.json();
 		if (!id || !postHash || !revisionHash) {

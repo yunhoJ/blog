@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import supabase from '@/app/api/services/imageStorage';
+import { checkLogin } from '@/app/api/services/loginService';
 
 // 이미지 주소 조회
 export async function GET(request: NextRequest) {
@@ -14,6 +15,13 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+	const result = await checkLogin();
+	if (!result.success) {
+		return NextResponse.json(
+			{ success: false, message: result.message },
+			{ status: result.status }
+		);
+	}
 	const contentType = request.headers.get('Content-Type');
 
 	if (!contentType?.includes('multipart/form-data')) {

@@ -1,7 +1,15 @@
 import { prisma } from '@/lib/prismaSession';
 import { NextResponse } from 'next/server';
+import { checkLogin } from '@/app/api/services/loginService';
 
 export async function POST(req: Request) {
+	const result = await checkLogin();
+	if (!result.success) {
+		return NextResponse.json(
+			{ success: false, message: result.message },
+			{ status: result.status }
+		);
+	}
 	const { userId, tagList, postHash } = await req.json();
 	console.log('test22', userId, tagList, postHash);
 	await createBlogTag(userId, tagList, postHash);
