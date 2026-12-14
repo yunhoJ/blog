@@ -21,7 +21,7 @@
 // 	{ icon: Mail, url: 'mailto:seungmin@seungmin.dev' },
 // ];
 
-import { redirect } from 'next/navigation';
+import { permanentRedirect } from 'next/navigation';
 
 // const contactItems = [
 // 	{
@@ -82,5 +82,5 @@ import { redirect } from 'next/navigation';
 // }
 
 export default function Blog() {
-	redirect('/');
+	permanentRedirect('/');
 }
