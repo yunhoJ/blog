@@ -50,9 +50,6 @@ export async function POST(request: NextRequest) {
 
 	try {
 		switch (event) {
-			case 'discussion_comment':
-				await updatePostCommentCount(postHash, payload.discussion.comments, payload.action);
-				break;
 			case 'discussion':
 				// 엑션이 deleted일경우 return
 				if (payload.action === 'deleted') {
