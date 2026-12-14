@@ -24,9 +24,14 @@ export async function POST(request: NextRequest) {
 		.update(body)
 		.digest('hex')}`;
 
-	const signature = request.headers.get('x-hub-signature-256');
+	const signature = request.headers.get('x-hub-signature-256') ?? '';
+	const signatureBuffer = Buffer.from(signature);
+	const expectedSignatureBuffer = Buffer.from(expectedSignature);
 
-	if (signature !== expectedSignature) {
+	if (
+		signatureBuffer.length !== expectedSignatureBuffer.length ||
+		!crypto.timingSafeEqual(signatureBuffer, expectedSignatureBuffer)
+	) {
 		return NextResponse.json(
 			{ success: false, message: '웹훅 시그니처가 일치하지 않습니다.' },
 			{ status: 401 }
