@@ -7,6 +7,10 @@ import {
 	setAuthCookies,
 } from '@/app/api/services/loginService';
 
+const MAX_FAILED_LOGIN_COUNT = 10;
+const LOGIN_LOCK_MINUTES = 15;
+const LOGIN_LOCK_DURATION_MS = LOGIN_LOCK_MINUTES * 60 * 1000;
+
 export async function POST(request: NextRequest) {
 	try {
 		const { userId, password } = await request.json();
@@ -17,11 +21,11 @@ export async function POST(request: NextRequest) {
 		if (!user) {
 			return Response.json({ success: false, message: '아이디와 비밀번호가 일치하지 않습니다.' });
 		}
-		// 비밀번호가 10번 이상 틀림
-		if (user.failedLoginCount >= 10) {
+		// 비밀번호를 연속으로 틀려 잠금 기간 중인 경우 (잠금 중에는 DB에 아무것도 쓰지 않음)
+		if (isLoginLocked(user)) {
 			return NextResponse.json({
 				success: false,
-				message: '비밀번호가 10번 이상 틀렸습니다. 관리자에게 문의하세요.',
+				message: `비밀번호를 ${MAX_FAILED_LOGIN_COUNT}번 이상 틀렸습니다. ${LOGIN_LOCK_MINUTES}분 후에 다시 시도해주세요.`,
 			});
 		}
 
@@ -62,6 +66,12 @@ export async function POST(request: NextRequest) {
 		);
 	}
 }
+
+// updatedAt은 마지막 실패 시점이다. 잠금 기간이 지나면 카운터는 그대로 두고,
+// 다음 실패 시 updatedAt이 갱신되어 다시 잠긴다 (잠금 해제 후 1회 시도 정책).
+const isLoginLocked = (user: { failedLoginCount: number; updatedAt: Date }) =>
+	user.failedLoginCount >= MAX_FAILED_LOGIN_COUNT &&
+	Date.now() - user.updatedAt.getTime() < LOGIN_LOCK_DURATION_MS;
 
 const loginPost = async (userId: string) => {
 	const user = await prisma.user.findUnique({
