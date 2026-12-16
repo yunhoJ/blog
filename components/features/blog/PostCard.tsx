@@ -132,12 +132,12 @@ export default function PostCard({
 						{postMeta.firstPostPublishAt && (
 							<span className="flex items-center gap-1 sm:gap-1.5">
 								<Calendar className="h-4 w-4" />
-								<time className="mobile:hidden block">
+								<span className="mobile:hidden block">
 									<PostDate date={postMeta.firstPostPublishAt} includeTime={false} />
-								</time>
-								<time className="mobile:block hidden">
+								</span>
+								<span className="mobile:block hidden">
 									<PostDate date={postMeta.firstPostPublishAt} includeTime={true} />
-								</time>
+								</span>
 							</span>
 						)}
 					</div>
