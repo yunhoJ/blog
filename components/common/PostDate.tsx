@@ -23,5 +23,12 @@ export default function PostDate({ date, includeTime = true }: PostDateProps) {
 			? formatDate(date)
 			: formatDateWithoutTime(date);
 
-	return <span suppressHydrationWarning>{formattedDate}</span>;
+	const parsedDate = new Date(date);
+	const dateTime = Number.isNaN(parsedDate.getTime()) ? undefined : parsedDate.toISOString();
+
+	return (
+		<time dateTime={dateTime} suppressHydrationWarning>
+			{formattedDate}
+		</time>
+	);
 }
