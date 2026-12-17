@@ -47,9 +47,11 @@ export default function WriteButton() {
 					<Button size="sm" onClick={handleWriteClick}>
 						글쓰기
 					</Button>
-					<Button className="hidden md:block" size="sm" onClick={logout}>
-						로그아웃
-					</Button>
+					<div className="hidden md:block">
+						<Button size="sm" onClick={logout}>
+							로그아웃
+						</Button>
+					</div>
 				</>
 			)}
 
