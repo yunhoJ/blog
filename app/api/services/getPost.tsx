@@ -1,7 +1,7 @@
 import { cache } from 'react';
 import { prisma } from '@/lib/prismaSession';
 import { PaginationType } from '@/types/blog';
-import { getAuthTokens } from './loginService';
+import { getViewerUserId } from './loginService';
 
 export async function getPublishPost(revisionHash: string) {
 	const post = await prisma.blogPost.findUnique({
@@ -12,7 +12,28 @@ export async function getPublishPost(revisionHash: string) {
 	return post;
 }
 // 같은 요청 안에서 같은 postHash 조회는 캐시하며, 요청 간 캐시나 만료(TTL)는 없다.
+// 공개 글이 없으면 로그인한 작성자 본인의 비공개 글만 반환한다 (로그아웃 상태에서는 기존과 같이 null).
 export const getPost = cache(async (postHash: string) => {
+	const include = {
+		blogPostPublish: {
+			select: {
+				categoryName: true,
+				postVisibility: true,
+			},
+		},
+		blogPostMeta: {
+			select: {
+				firstPostPublishAt: true,
+				postLikeCount: true,
+				postMainImageUrl: true,
+			},
+		},
+		user: {
+			select: {
+				userName: true,
+			},
+		},
+	} as const;
 	const post = await prisma.blogPost.findFirst({
 		where: {
 			postHash,
@@ -20,28 +41,22 @@ export const getPost = cache(async (postHash: string) => {
 				postVisibility: true,
 			},
 		},
-		include: {
+		include,
+	});
+	if (post) return post;
+
+	const viewerUserId = await getViewerUserId();
+	if (!viewerUserId) return null;
+	return prisma.blogPost.findFirst({
+		where: {
+			postHash,
+			userId: viewerUserId,
 			blogPostPublish: {
-				select: {
-					categoryName: true,
-					postVisibility: true,
-				},
-			},
-			blogPostMeta: {
-				select: {
-					firstPostPublishAt: true,
-					postLikeCount: true,
-					postMainImageUrl: true,
-				},
-			},
-			user: {
-				select: {
-					userName: true,
-				},
+				postVisibility: false,
 			},
 		},
+		include,
 	});
-	return post;
 });
 
 export async function existVersionHistory(postHash: string) {

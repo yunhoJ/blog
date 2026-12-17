@@ -8,15 +8,24 @@ import {
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
-import { MenuIcon } from 'lucide-react';
+import { LockIcon, MenuIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useAuthStore } from '@/lib/store/useAuthStore';
 import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { postApi } from '@/app/api/services/api';
+import PrivatePostListModal from '@/components/modal/PrivatePostListModal';
 
 export default function HamburgerMenu() {
 	const [open, setOpen] = useState(false);
+	const [isPrivateModalOpen, setIsPrivateModalOpen] = useState(false);
 
 	const { isAuthenticated, logout } = useAuthStore();
+	const { data: privatePosts } = useQuery({
+		queryKey: ['privatePosts'],
+		queryFn: postApi.getPrivatePosts,
+		enabled: isAuthenticated,
+	});
 
 	// md 이상에서 메뉴 자동 닫기
 	useEffect(() => {
@@ -61,11 +70,20 @@ export default function HamburgerMenu() {
 					{isAuthenticated && (
 						<>
 							<DropdownMenuSeparator />
+							<DropdownMenuItem onClick={() => setIsPrivateModalOpen(true)}>
+								<LockIcon />
+								비공개 글 {privatePosts?.count ?? 0}
+							</DropdownMenuItem>
 							<DropdownMenuItem onClick={logout}>로그아웃</DropdownMenuItem>
 						</>
 					)}
 				</DropdownMenuContent>
 			</DropdownMenu>
+			<PrivatePostListModal
+				isOpen={isPrivateModalOpen}
+				onOpenChange={setIsPrivateModalOpen}
+				posts={privatePosts?.posts ?? []}
+			/>
 		</div>
 	);
 }

@@ -76,6 +76,21 @@ export const deleteAuthCookies = async () => {
 	cookieStore.delete('refreshToken');
 };
 
+const verifiedUserId = (token?: string) => {
+	if (!token) return null;
+	try {
+		return verifyToken(token).userId;
+	} catch {
+		return null;
+	}
+};
+
+// 서버 컴포넌트용 읽기 전용 확인: checkLogin과 달리 쿠키를 쓰지 않음 (렌더 중 쿠키 수정은 Next에서 에러)
+export const getViewerUserId = async () => {
+	const { accessToken, refreshToken } = await getAuthTokens();
+	return verifiedUserId(accessToken) ?? verifiedUserId(refreshToken);
+};
+
 // 로그인 체크
 export const checkLogin = async () => {
 	// 쿠키에서 토큰 가져오기
