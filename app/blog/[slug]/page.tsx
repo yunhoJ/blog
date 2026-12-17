@@ -16,7 +16,6 @@ import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import rehypePrettyCode from 'rehype-pretty-code';
 import rehypeSlug from 'rehype-slug';
 import { compile } from '@mdx-js/mdx';
-import withSlugs from 'rehype-slug';
 import withToc from '@stefanprobst/rehype-extract-toc';
 import withTocExport from '@stefanprobst/rehype-extract-toc/mdx';
 import GiscusComments from '@/components/GiscusComments';
@@ -198,7 +197,7 @@ export default async function BlogPost({ params }: BlogPostProps) {
 	};
 	const { data } = await compile(post.postContent, {
 		rehypePlugins: [
-			withSlugs,
+			rehypeSlug,
 			rehypeSanitize,
 			withToc,
 			withTocExport,
