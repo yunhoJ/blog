@@ -42,8 +42,10 @@ function useActiveHeadingId(headingIds: string[]) {
 			rootMargin: `0px 0px -${100 - ACTIVE_LINE_PERCENT}% 0px`,
 		});
 		headings.forEach((heading) => observer.observe(heading));
+		window.addEventListener('scroll', updateActiveId, { passive: true });
 		return () => {
 			observer.disconnect();
+			window.removeEventListener('scroll', updateActiveId);
 		};
 	}, [headingIds]);
 
