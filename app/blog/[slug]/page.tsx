@@ -12,7 +12,6 @@ import {
 	ChevronUp,
 } from 'lucide-react'; //, ChevronRight, ChevronLeft
 import React from 'react';
-import Link from 'next/link';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
@@ -37,6 +36,7 @@ import CodeBlockCopyButton from '@/components/features/blog/CodeBlockCopyButton'
 import PostDate from '@/components/common/PostDate';
 import rehypeBrGap from '@/lib/rehype-br-gap';
 import MdxTable from '@/components/features/blog/MdxTable';
+import TableOfContents, { TableOfContentsLink } from '@/components/features/blog/TableOfContents';
 import { BLOG_BASE_URL } from '@/app/api/constant/const';
 
 interface BlogPostProps {
@@ -114,13 +114,6 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
 	};
 }
 
-interface TocEntry {
-	value: string;
-	depth: number;
-	id?: string;
-	children?: Array<TocEntry>;
-}
-
 // 메타 정보 아이템 헬퍼 컴포넌트
 function MetaItem({
 	icon: Icon,
@@ -137,27 +130,6 @@ function MetaItem({
 		<div className={`flex items-center gap-1 ${className}`} title={title}>
 			<Icon className="h-4 w-4" />
 			<span>{text}</span>
-		</div>
-	);
-}
-
-function TableOfContentsLink({ item }: { item: TocEntry }) {
-	return (
-		<div className="space-y-2">
-			<Link
-				key={item.id}
-				href={`#${item.id}`}
-				className={`hover:text-foreground text-muted-foreground block font-medium transition-colors`}
-			>
-				{item.value}
-			</Link>
-			{item.children && item.children.length > 0 && (
-				<div className="border-muted-foreground/25 space-y-2 border-l-2 pl-4">
-					{item.children.map((subItem) => (
-						<TableOfContentsLink key={subItem.id} item={subItem} />
-					))}
-				</div>
-			)}
 		</div>
 	);
 }
@@ -269,10 +241,7 @@ export default async function BlogPost({ params }: BlogPostProps) {
 					<div className="sticky top-[var(--header-height)] mb-6 md:hidden">
 						<details className="bg-muted/60 rounded-lg p-4 backdrop-blur-sm">
 							<summary className="cursor-pointer text-lg font-semibold">목차</summary>
-							<nav className="mt-3 space-y-3 text-sm">
-								{data?.toc?.map((item: TocEntry) => (
-									<TableOfContentsLink key={item.id} item={item} />
-								))}
+							<TableOfContents items={data?.toc ?? []} className="mt-3 space-y-3 text-sm">
 								<div className="space-y-2 border-t pt-5">
 									<div className="hover:text-foreground text-muted-foreground flex items-center gap-2">
 										<ChevronUp className="h-4 w-4" />
@@ -283,7 +252,7 @@ export default async function BlogPost({ params }: BlogPostProps) {
 										<TableOfContentsLink item={{ id: 'bottom', value: '맨아래로', depth: 2 }} />
 									</div>
 								</div>
-							</nav>
+							</TableOfContents>
 						</details>
 					</div>
 
@@ -324,10 +293,7 @@ export default async function BlogPost({ params }: BlogPostProps) {
 				<aside className="relative hidden md:block">
 					<div className="bg-muted/20 sticky top-[var(--sticky-top)] space-y-4 p-6 backdrop-blur-sm">
 						<h3 className="text-lg font-semibold">목차</h3>
-						<nav className="space-y-2 text-sm">
-							{data?.toc?.map((item: TocEntry) => (
-								<TableOfContentsLink key={item.id} item={item} />
-							))}
+						<TableOfContents items={data?.toc ?? []} className="space-y-2 text-sm">
 							<div className="space-y-2 border-t pt-5">
 								<div className="hover:text-foreground text-muted-foreground flex items-center gap-2">
 									<ChevronUp className="h-4 w-4" />
@@ -338,7 +304,7 @@ export default async function BlogPost({ params }: BlogPostProps) {
 									<TableOfContentsLink item={{ id: 'bottom', value: '맨아래로', depth: 2 }} />
 								</div>
 							</div>
-						</nav>
+						</TableOfContents>
 					</div>
 				</aside>
 			</div>
