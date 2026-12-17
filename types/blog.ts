@@ -69,6 +69,16 @@ export interface DraftItem {
 	postCreatedAt: string;
 	postUpdatedAt: string;
 }
+// 비공개 글 목록 타입
+export interface PrivatePostItem {
+	revisionHash: string;
+	postHash: string;
+	categoryName: string;
+	blogPost: {
+		postTitle: string;
+		postUpdatedAt: string;
+	};
+}
 // 다른 포스트 이동 타입
 export interface MovePost {
 	postHash: string;

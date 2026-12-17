@@ -219,6 +219,11 @@ export const postApi = {
 		});
 		return response.data;
 	},
+	// 비공개 글 목록 조회 (count 포함)
+	getPrivatePosts: async () => {
+		const response = await axiosInstance.get('/api/getPrivatePosts');
+		return response.data;
+	},
 	// 포스트 카테고리 조회
 	getPostPublishCategory: async (postHash: string) => {
 		const response = await axiosInstance.get(`/api/getPostPublishCategory?postHash=${postHash}`);
