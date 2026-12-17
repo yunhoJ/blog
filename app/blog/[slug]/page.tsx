@@ -257,7 +257,7 @@ export default async function BlogPost({ params }: BlogPostProps) {
 									<MetaItem
 										icon={ClockIcon}
 										title="읽기 시간"
-										text={`${post.postReadTimeSeconds / 60}분 읽기`}
+										text={`${Math.ceil(post.postReadTimeSeconds / 60)}분 읽기`}
 									/>
 								</div>
 							</div>
