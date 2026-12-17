@@ -5,9 +5,6 @@ import {
 	CalendarIcon,
 	UserIcon,
 	ClockIcon,
-	Edit2Icon,
-	ChevronLeft,
-	ChevronRight,
 	ChevronDown,
 	ChevronUp,
 } from 'lucide-react'; //, ChevronRight, ChevronLeft
