@@ -21,14 +21,9 @@ export default function ViewCountIncrementer({
 	readTime,
 }: ViewCountIncrementerProps) {
 	const [hasIncremented, setHasIncremented] = useState(false);
-	const { user, isAuthenticated } = useAuthStore();
 	console.log('ViewCountIncrementer - 마운트됨');
 
 	useEffect(() => {
-		if (isAuthenticated && user?.userId === userId) {
-			console.log('작성자 본인이므로 조회수를 증가시키지 않습니다.');
-			return;
-		}
 		const incrementViewCount = async () => {
 			const COOLDOWN_TIME = 12; // 12시간 쿨다운
 			const COOLDOWN_UINT = 1000 * 60 * 60; // 1시간 단위
@@ -47,6 +42,13 @@ export default function ViewCountIncrementer({
 					(COOLDOWN_TIME * COOLDOWN_UINT - (now - recentView.timestamp)) / COOLDOWN_UINT
 				);
 				console.log(`쿨다운 중입니다. ${remainingHours}시간 후 다시 조회수가 증가합니다.`);
+				return;
+			}
+
+			// 인증 상태는 타이머 실행 시점에 확인 (auth 복원이 마운트 이후에 끝날 수 있음)
+			const { isAuthenticated, user } = useAuthStore.getState();
+			if (isAuthenticated && user?.userId === userId) {
+				console.log('작성자 본인이므로 조회수를 증가시키지 않습니다.');
 				return;
 			}
 
