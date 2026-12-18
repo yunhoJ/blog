@@ -8,7 +8,7 @@ interface GiscusCommentsProps {
 	postReactionCount: number;
 }
 export default function GiscusComments({ postHash, postReactionCount }: GiscusCommentsProps) {
-	const { theme } = useTheme();
+	const { resolvedTheme } = useTheme();
 
 	const reactionCountRef = useRef(postReactionCount);
 
@@ -48,7 +48,7 @@ export default function GiscusComments({ postHash, postReactionCount }: GiscusCo
 			reactionsEnabled="1"
 			emitMetadata="1"
 			inputPosition="bottom"
-			theme={theme === 'dark' ? 'dark' : 'light'}
+			theme={resolvedTheme === 'dark' ? 'dark' : 'light'}
 			lang="ko"
 			loading="lazy"
 		/>
