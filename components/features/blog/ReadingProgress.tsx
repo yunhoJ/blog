@@ -86,13 +86,13 @@ export function FloatingReadingProgress({
 		<div
 			aria-hidden="true"
 			className={cn(
-				'bg-background/80 pointer-events-none fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-3 rounded-full border px-4 py-2 text-xs shadow-sm backdrop-blur-md transition-opacity duration-300',
+				'bg-background/80 pointer-events-none fixed bottom-4 left-1/2 z-40 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-full border px-4 py-2 text-xs whitespace-nowrap shadow-sm backdrop-blur-md transition-opacity duration-300',
 				progress > 0 ? 'opacity-100' : 'opacity-0',
 				!showOnDesktop && 'md:hidden'
 			)}
 		>
 			<ProgressLabel progress={progress} readingTimeMinutes={readingTimeMinutes} />
-			<div className="bg-muted-foreground/20 h-[3px] w-20 overflow-hidden rounded-full">
+			<div className="bg-muted-foreground/20 h-[3px] w-20 shrink-0 overflow-hidden rounded-full">
 				<div className="bg-primary h-full rounded-full" style={{ width: `${progress * 100}%` }} />
 			</div>
 		</div>
