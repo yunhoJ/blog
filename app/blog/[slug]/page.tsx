@@ -38,6 +38,10 @@ import PostDate from '@/components/common/PostDate';
 import rehypeBrGap from '@/lib/rehype-br-gap';
 import MdxTable from '@/components/features/blog/MdxTable';
 import { BLOG_BASE_URL } from '@/app/api/constant/const';
+import {
+	FloatingReadingProgress,
+	TocProgressHeader,
+} from '@/components/features/blog/ReadingProgress';
 
 interface BlogPostProps {
 	params: Promise<{ slug: string }>;
@@ -209,6 +213,8 @@ export default async function BlogPost({ params }: BlogPostProps) {
 			// [withTocExport, { name: 'toc' }],
 		],
 	});
+	const hasToc = (data?.toc?.length ?? 0) > 0;
+	const readingTimeMinutes = post.postReadTimeSeconds / 60;
 
 	return (
 		<div className="container py-8">
@@ -323,7 +329,11 @@ export default async function BlogPost({ params }: BlogPostProps) {
 				</div>
 				<aside className="relative hidden md:block">
 					<div className="bg-muted/20 sticky top-[var(--sticky-top)] space-y-4 p-6 backdrop-blur-sm">
-						<h3 className="text-lg font-semibold">목차</h3>
+						{hasToc ? (
+							<TocProgressHeader readingTimeMinutes={readingTimeMinutes} />
+						) : (
+							<h3 className="text-lg font-semibold">목차</h3>
+						)}
 						<nav className="space-y-2 text-sm">
 							{data?.toc?.map((item: TocEntry) => (
 								<TableOfContentsLink key={item.id} item={item} />
@@ -342,6 +352,7 @@ export default async function BlogPost({ params }: BlogPostProps) {
 					</div>
 				</aside>
 			</div>
+			<FloatingReadingProgress readingTimeMinutes={readingTimeMinutes} showOnDesktop={!hasToc} />
 		</div>
 	);
 }
