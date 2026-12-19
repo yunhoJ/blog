@@ -289,7 +289,7 @@ export default async function BlogPost({ params }: BlogPostProps) {
 
 					{/* 본문 */}
 
-					<main className="mdx-viewer prose dark:prose-invert prose-headings:scroll-mt-[var(--header-height)] w-full">
+					<article className="mdx-viewer prose dark:prose-invert prose-headings:scroll-mt-[var(--header-height)] w-full">
 						<CodeBlockCopyButton /> {/* 코드 복사 버튼 */}
 						<MDXRemote
 							source={transformCalloutIcons(post.postContent)}
@@ -308,7 +308,7 @@ export default async function BlogPost({ params }: BlogPostProps) {
 								},
 							}}
 						/>
-					</main>
+					</article>
 					<Separator className="scroll-mt-[var(--header-height)]" id="bottom" />
 					<PostOtherContent
 						firstPostPublishAt={post.blogPostMeta.firstPostPublishAt!}
