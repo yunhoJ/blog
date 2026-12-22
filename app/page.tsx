@@ -124,27 +124,16 @@ export default async function Home({ searchParams }: HomeProps) {
 
 	return (
 		<div className="container py-8">
-			{/* 데스크톱: 3컬럼 레이아웃 */}
-			<div className="hidden gap-6 lg:grid lg:grid-cols-[240px_1fr_200px]">
-				<CategorySectionComponent />
-				<MainContentComponent />
-				<SidebarComponent />
-			</div>
-
-			{/* 태블릿: 2컬럼 레이아웃 */}
-			<div className="hidden grid-cols-[1fr_220px] gap-6 md:grid lg:hidden">
-				<div className="flex flex-col gap-6">
+			<div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_220px] lg:grid-cols-[240px_1fr_200px]">
+				<div className="row-start-2 md:col-start-1 md:row-start-1">
 					<CategorySectionComponent />
+				</div>
+				<div className="row-start-3 md:col-start-1 md:row-start-2 lg:col-start-2 lg:row-start-1">
 					<MainContentComponent />
 				</div>
-				<SidebarComponent />
-			</div>
-
-			{/* 모바일: 단일 컬럼 레이아웃 */}
-			<div className="flex flex-col gap-6 md:hidden">
-				<SidebarComponent />
-				<CategorySectionComponent />
-				<MainContentComponent />
+				<div className="row-start-1 md:col-start-2 md:row-span-2 lg:col-start-3 lg:row-span-1">
+					<SidebarComponent />
+				</div>
 			</div>
 		</div>
 	);
