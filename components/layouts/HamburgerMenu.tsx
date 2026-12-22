@@ -43,7 +43,7 @@ export default function HamburgerMenu() {
 			</div>
 			<DropdownMenu open={open} onOpenChange={setOpen}>
 				<DropdownMenuTrigger asChild>
-					<Button variant="ghost" size="icon">
+					<Button variant="ghost" size="icon" aria-label="메뉴 열기">
 						<MenuIcon className="h-4 w-4" />
 					</Button>
 				</DropdownMenuTrigger>
