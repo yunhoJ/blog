@@ -30,14 +30,14 @@ export const setAuthCookies = async (token: string, type: 'access' | 'refresh') 
 		cookieStore.set('accessToken', token, {
 			httpOnly: true,
 			maxAge: 15 * 60, // 15분
-			// secure: process.env.NODE_ENV === 'production',
+			secure: process.env.NODE_ENV === 'production',
 			sameSite: 'lax',
 		});
 	} else if (type === 'refresh') {
 		cookieStore.set('refreshToken', token, {
 			httpOnly: true,
 			maxAge: 7 * 24 * 60 * 60, // 7일
-			// secure: process.env.NODE_ENV === 'production',
+			secure: process.env.NODE_ENV === 'production',
 			sameSite: 'lax',
 		});
 	}
@@ -93,6 +93,9 @@ export const checkLogin = async () => {
 	} else if (accessToken) {
 		try {
 			const user = verifyToken(accessToken);
+			if (user.type !== 'access') {
+				throw new Error('Invalid token type');
+			}
 			return {
 				success: true,
 				message: '토큰 검증 성공',

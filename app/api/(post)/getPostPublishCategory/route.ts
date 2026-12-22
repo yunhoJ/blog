@@ -1,9 +1,23 @@
 import { prisma } from '@/lib/prismaSession';
+import { checkLogin } from '@/app/api/services/loginService';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(request: NextRequest) {
+	const result = await checkLogin();
+	if (!result.success) {
+		return NextResponse.json(
+			{ success: false, message: result.message },
+			{ status: result.status }
+		);
+	}
 	const { searchParams } = new URL(request.url);
-	const postHash = searchParams.get('postHash') as string;
+	const postHash = searchParams.get('postHash');
+	if (!postHash?.trim()) {
+		return NextResponse.json(
+			{ success: false, message: 'postHash가 필요합니다.' },
+			{ status: 400 }
+		);
+	}
 	try {
 		const post = await getPostPublishCategory(postHash);
 		return NextResponse.json({ success: true, data: post?.categoryName ?? null });
@@ -24,6 +38,5 @@ const getPostPublishCategory = async (postHash: string) => {
 			categoryName: true,
 		},
 	});
-	console.log('post: ', post);
 	return post;
 };
