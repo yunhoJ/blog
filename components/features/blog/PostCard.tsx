@@ -68,7 +68,7 @@ export default function PostCard({
 					<div className="from-background/20 absolute inset-0 z-10 bg-gradient-to-t to-transparent" />
 					<Image
 						src={postMeta.postMainImageUrl}
-						alt={postMeta.postMainImageUrl.split('_').pop() || 'main_image.png'}
+						alt={params.postTitle}
 						fill
 						sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
 						className="object-cover transition-transform duration-300 group-hover:scale-105"
@@ -121,7 +121,7 @@ export default function PostCard({
 					</p>
 				)} */}
 
-				<div className="text-muted-foreground items-centert mt-6 flex items-center justify-between text-xs md:text-sm">
+				<div className="text-muted-foreground items-center mt-6 flex items-center justify-between text-xs md:text-sm">
 					<div className="flex justify-start gap-x-2 sm:gap-x-5">
 						{params.user.userName && (
 							<span className="flex items-center gap-1 sm:gap-1.5">
