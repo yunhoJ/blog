@@ -1,7 +1,7 @@
 import { prisma } from '@/lib/prismaSession';
 import { NextRequest, NextResponse } from 'next/server';
-import { getPostPublishData } from '../../services/getPost';
-import { userId, defaultPageSize } from '../../constant/const';
+import { getPostPublishData, parseQueryInt } from '../../services/getPost';
+import { userId, defaultPageSize, maxPageSize } from '../../constant/const';
 import { checkLogin } from '../../services/loginService';
 import supabase from '@/app/api/services/imageStorage';
 export async function POST(request: NextRequest) {
@@ -74,8 +74,8 @@ export async function GET(request: NextRequest) {
 	const { searchParams } = new URL(request.url);
 	const category = searchParams.get('category') || '전체';
 	const sort = searchParams.get('sort') || 'latest';
-	const pageSize = Number(searchParams.get('pageSize')) || defaultPageSize;
-	const page = Number(searchParams.get('page')) || 1;
+	const pageSize = parseQueryInt(searchParams.get('pageSize'), defaultPageSize, maxPageSize);
+	const page = parseQueryInt(searchParams.get('page'), 1);
 	const tag = searchParams.get('tag') || '';
 	const keyword = searchParams.get('keyword') || '';
 
