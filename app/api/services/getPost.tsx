@@ -57,18 +57,21 @@ export async function existVersionHistory(postHash: string) {
 	}
 }
 
+export const parseQueryInt = (value: unknown, fallback: number, max = Infinity) => {
+	const parsed = Math.floor(Number(value));
+	return parsed >= 1 ? Math.min(parsed, max) : fallback;
+};
+
 const pagination = (totalCount: number, pageSize: number, page: number): PaginationType => {
 	// totalcount가 0이면 1페이지 반환
 	const totalPage = totalCount === 0 ? 1 : Math.ceil(totalCount / pageSize);
-	//  페이지가 총 페이지 수보다 크면 에러
-	if (page > totalPage || page < 0 || pageSize < 0) {
-		throw new Error('유효하지 않은 페이지 번호입니다.');
-	}
+	// 범위를 벗어난 페이지는 에러 대신 가장 가까운 유효 페이지로 보정
+	const currentPage = Math.min(Math.max(page, 1), totalPage);
 	return {
 		pageSize,
-		page,
+		page: currentPage,
 		totalPage,
-		hasNextPage: page < totalPage,
+		hasNextPage: currentPage < totalPage,
 	};
 };
 const getTagList = async (tag: string) => {

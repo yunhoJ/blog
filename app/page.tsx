@@ -10,7 +10,7 @@ import TagSectionSkeleton from './_components/TagSectionSkeleton';
 import PostListSkeletion from '@/components/features/blog/PostListSkeletion';
 
 // import { getPublishedPosts } from '@/lib/notion';
-import { DEFAULT_OG_IMAGE, defaultPageSize, userId } from './api/constant/const';
+import { DEFAULT_OG_IMAGE, defaultPageSize, maxPageSize, userId } from './api/constant/const';
 
 import { getCategories, getTags } from './api/services/getCategory';
 
@@ -18,7 +18,7 @@ import CategorySection from './_components/TagSection.client';
 import HeaderSection from './_components/HeaderSection';
 import ToastBoundary from '@/components/features/ToastBoundary';
 
-import { getPostPublishData } from './api/services/getPost';
+import { getPostPublishData, parseQueryInt } from './api/services/getPost';
 import { Metadata } from 'next';
 import ChristmasTree from '@/components/events/ChristmasTree';
 
@@ -57,8 +57,8 @@ interface HomeProps {
 	searchParams: Promise<{
 		category?: string;
 		sort?: string;
-		pageSize?: number;
-		page?: number;
+		pageSize?: string;
+		page?: string;
 		tag?: string;
 		keyword?: string;
 	}>;
@@ -75,8 +75,8 @@ export default async function Home({ searchParams }: HomeProps) {
 	const selectedTag = tag || '';
 	// 정렬 선택
 	const selectedSort = sort || 'latest';
-	const selectedPageSize = Number(pageSize) || defaultPageSize;
-	const selectedPage = Number(page) || 1;
+	const selectedPageSize = parseQueryInt(pageSize, defaultPageSize, maxPageSize);
+	const selectedPage = parseQueryInt(page, 1);
 
 	// 검색어 선택
 	const selectedKeyword = keyword || '';
@@ -124,27 +124,16 @@ export default async function Home({ searchParams }: HomeProps) {
 
 	return (
 		<div className="container py-8">
-			{/* 데스크톱: 3컬럼 레이아웃 */}
-			<div className="hidden gap-6 lg:grid lg:grid-cols-[240px_1fr_200px]">
-				<CategorySectionComponent />
-				<MainContentComponent />
-				<SidebarComponent />
-			</div>
-
-			{/* 태블릿: 2컬럼 레이아웃 */}
-			<div className="hidden grid-cols-[1fr_220px] gap-6 md:grid lg:hidden">
-				<div className="flex flex-col gap-6">
+			<div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_220px] lg:grid-cols-[240px_1fr_200px]">
+				<div className="row-start-2 md:col-start-1 md:row-start-1">
 					<CategorySectionComponent />
+				</div>
+				<div className="row-start-3 md:col-start-1 md:row-start-2 lg:col-start-2 lg:row-start-1">
 					<MainContentComponent />
 				</div>
-				<SidebarComponent />
-			</div>
-
-			{/* 모바일: 단일 컬럼 레이아웃 */}
-			<div className="flex flex-col gap-6 md:hidden">
-				<SidebarComponent />
-				<CategorySectionComponent />
-				<MainContentComponent />
+				<div className="row-start-1 md:col-start-2 md:row-span-2 lg:col-start-3 lg:row-span-1">
+					<SidebarComponent />
+				</div>
 			</div>
 		</div>
 	);

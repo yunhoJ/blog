@@ -14,6 +14,7 @@ export default function SearchSelect() {
 
 	const updateKeyword = (value: string) => {
 		const params = new URLSearchParams(searchParams.toString());
+		params.delete('page');
 		if (value) params.set('keyword', value);
 		else params.delete('keyword');
 		router.push(`?${params.toString()}`);
