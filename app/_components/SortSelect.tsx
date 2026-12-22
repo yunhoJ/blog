@@ -17,6 +17,7 @@ export default function SortSelect() {
 	const pointerSelectRef = useRef(false);
 	const handleSortChange = (value: string) => {
 		const params = new URLSearchParams(searchParams.toString());
+		params.delete('page');
 		params.set('sort', value);
 		router.push(`?${params.toString()}`);
 	};
